@@ -14,21 +14,14 @@ jobs:
       contents: write
 
     steps:
-      - name: 🎯 等到 12:58~12:59 之间的随机时刻
+      - name: 🎯 随机等待 1~10 秒
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "手动触发，直接执行"
           else
-            OFFSET=$(shuf -i 0-119 -n 1)
-            BASE=$(TZ='Asia/Shanghai' date -d 'today 12:58:00' +%s)
-            TARGET=$((BASE + OFFSET))
-            WAIT=$((TARGET - $(date +%s)))
-            if [ "$WAIT" -gt 0 ]; then
-              echo "🎯 将于北京时间 $(TZ='Asia/Shanghai' date -d @${TARGET} +'%H:%M:%S') 执行，等待 ${WAIT} 秒"
-              sleep "$WAIT"
-            else
-              echo "⚠️ GitHub 触发延迟已超过目标时刻，立即执行"
-            fi
+            WAIT=$(shuf -i 1-10 -n 1)
+            echo "随机等待 ${WAIT} 秒后执行"
+            sleep "$WAIT"
           fi
 
       - name: 📥 检出代码
